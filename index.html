@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+
+<!-- مهم جداً للموبايل -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>حاسبة عمر الحمل</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    direction: rtl;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.box {
+    background: white;
+    width: 95%;
+    max-width: 380px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d81b60;
+}
+
+.result {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #333;
+}
+
+.advice {
+    margin-top: 15px;
+    background: #fff0f5;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.credit {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="credit">✨ تم التصميم بواسطة <b>محمد كويس</b></div>
+
+<h2>🤰 حاسبة عمر الحمل</h2>
+
+<label>تاريخ أول يوم بآخر دورة</label>
+<input type="date" id="startDate">
+
+<label>تاريخ اليوم</label>
+<input type="date" id="currentDate">
+
+<button onclick="calculate()">احسبي عمر الحمل</button>
+
+<div class="result" id="result"></div>
+
+<div class="advice" id="advice"></div>
+
+</div>
+
+<script>
+function calculate() {
+    let startDate = document.getElementById("startDate").value;
+    let currentDate = document.getElementById("currentDate").value;
+
+    if (startDate === "" || currentDate === "") {
+        alert("رجاءً أدخلي التاريخين");
+        return;
+    }
+
+    let start = new Date(startDate);
+    let current = new Date(currentDate);
+
+    let diffTime = current - start;
+    let totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    if (totalDays < 0) {
+        alert("تاريخ اليوم يجب أن يكون بعد تاريخ آخر دورة");
+        return;
+    }
+
+    let weeks = Math.floor(totalDays / 7);
+    let days = totalDays % 7;
+
+    document.getElementById("result").innerHTML =
+        "🩷 عمر الحمل التقريبي:<br><b>" +
+        weeks + " أسبوع و " + days + " يوم</b>";
+
+    document.getElementById("advice").innerHTML =
+        "💗 مياسة كلي وشربي منيح<br>" +
+        "💧 لا تنسي تشربي مي<br>" +
+        "😄 وانتبهي ع جوزك لا تجننيه<br>" +
+        "🌸 ديري بالك ع حالك وارتاحي";
+}
+</script>
+
+</body>
+</html>
